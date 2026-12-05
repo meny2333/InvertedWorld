@@ -10,7 +10,6 @@
 [sub_resource type="Resource" id="Resource_1icaj"]
 script = ExtResource("1")
 name = "meny233"
-page_url = "https://space.bilibili.com/340916655"
 
 [sub_resource type="Resource" id="Resource_7olf3"]
 script = ExtResource("3")

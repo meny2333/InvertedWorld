@@ -13,8 +13,8 @@ const CYLINDER_BEND_SHADER := preload("./cylinder_bend.gdshader")
 				disengage()
 
 # 导出变量
-@export var mainline: CharacterBody3D
-@export var camera: Camera3D
+@export var mainline: Player
+@export var camera: Node3D
 @export var cylinder_tail_parent: Node3D
 
 @export_group("Cylinder Settings")
@@ -230,23 +230,33 @@ func _exit_tree():
 func _connect_mainline_signals():
 	if not mainline or _signals_connected:
 		return
-	if mainline.has_signal("onturn") and not mainline.onturn.is_connected(_on_mainline_turn):
-		mainline.onturn.connect(_on_mainline_turn)
-	if mainline.has_signal("new_line1") and not mainline.new_line1.is_connected(_on_mainline_new_line):
-		mainline.new_line1.connect(_on_mainline_new_line)
-	if mainline.has_signal("on_sky") and not mainline.on_sky.is_connected(_on_mainline_on_sky):
-		mainline.on_sky.connect(_on_mainline_on_sky)
+	if mainline.has_signal("OnTurn"):
+		if not mainline.OnTurn.is_connected(_on_mainline_turn):
+			mainline.OnTurn.connect(_on_mainline_turn)
+		if not mainline.OnTurn.is_connected(_on_mainline_new_line):
+			mainline.OnTurn.connect(_on_mainline_new_line)
+	var events: GameEvents = mainline.getEvents()
+	if events:
+		if not events.onTouchGround.is_connected(_on_mainline_new_line):
+			events.onTouchGround.connect(_on_mainline_new_line)
+		if not events.onLeaveGround.is_connected(_on_mainline_on_sky):
+			events.onLeaveGround.connect(_on_mainline_on_sky)
 	_signals_connected = true
 
 func _disconnect_signals():
 	if not mainline or not _signals_connected:
 		return
-	if mainline.has_signal("onturn") and mainline.onturn.is_connected(_on_mainline_turn):
-		mainline.onturn.disconnect(_on_mainline_turn)
-	if mainline.has_signal("new_line1") and mainline.new_line1.is_connected(_on_mainline_new_line):
-		mainline.new_line1.disconnect(_on_mainline_new_line)
-	if mainline.has_signal("on_sky") and mainline.on_sky.is_connected(_on_mainline_on_sky):
-		mainline.on_sky.disconnect(_on_mainline_on_sky)
+	if mainline.has_signal("OnTurn"):
+		if mainline.OnTurn.is_connected(_on_mainline_turn):
+			mainline.OnTurn.disconnect(_on_mainline_turn)
+		if mainline.OnTurn.is_connected(_on_mainline_new_line):
+			mainline.OnTurn.disconnect(_on_mainline_new_line)
+	var events: GameEvents = mainline.getEvents()
+	if events:
+		if events.onTouchGround.is_connected(_on_mainline_new_line):
+			events.onTouchGround.disconnect(_on_mainline_new_line)
+		if events.onLeaveGround.is_connected(_on_mainline_on_sky):
+			events.onLeaveGround.disconnect(_on_mainline_on_sky)
 	_signals_connected = false
 
 func engage():
@@ -284,7 +294,7 @@ func _calibrate_spiral_direction():
 		expected_tangent = -expected_tangent
 	
 	var actual_forward := -mainline.transform.basis.z
-	var player_direction := mainline.get("current_direction")
+	var player_direction := mainline.get("currentDirection")
 	if player_direction is Vector3:
 		var direction_degrees: Vector3 = player_direction
 		actual_forward = Basis.from_euler(Vector3(
@@ -327,7 +337,7 @@ func stop_drawing_trails():
 
 func set_enable_trigger(new_enable: bool = true) -> void :
 	_trigger_activated = true
-	_trigger_checkpoint_index = LevelManager.checkpoint_count
+	_trigger_checkpoint_index = LevelManager.checkpointCount
 	enable = new_enable
 
 func _on_revive_reset() -> void :
@@ -848,7 +858,7 @@ func _check_angle_detection() -> void:
 		angle_reached.emit(target_angle_degrees, rad_to_deg(current_angle))
 		enable = false
 		mainline.position.y += -935
-		mainline.new_line()
+		mainline.CreateTail()
 
 func reset_angle_detection() -> void:
 	_angle_already_triggered = false

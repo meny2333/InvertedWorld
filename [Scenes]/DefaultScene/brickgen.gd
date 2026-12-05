@@ -1,7 +1,7 @@
 extends Node3D
 
 @export var path_3d_array: Array[Path3D] = []
-@export var camera: Camera3D
+@export var camera: Node3D
 @export var brick_parent: Node3D
 
 @export var brick_length: float = 1.0

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bm1086mivcf7v"]
+[gd_scene format=3 uid="uid://bm1086mivcf7w"]
 
 [ext_resource type="PackedScene" uid="uid://brdmblcywuklx" path="res://#Template/Player.tscn" id="1_5eet3"]
 [ext_resource type="Resource" uid="uid://bflra16kjrdhi" path="res://#Template/[Scenes]/DefaultScene/Default.tres" id="2_dmxrr"]
@@ -8,12 +8,12 @@
 [ext_resource type="Script" uid="uid://cgl1gfqlue3jc" path="res://#Template/[Scripts]/Auto/AutoPlayController.gd" id="7_mcu0o"]
 [ext_resource type="Script" uid="uid://bhmnocupnsd06" path="res://#Template/[Scripts]/Animator/LocalPosAnimator.gd" id="7_nb4qh"]
 [ext_resource type="Script" uid="uid://cq3coymowo07g" path="res://#Template/[Scripts]/Animator/LocalScaleAnimator.gd" id="8_ymsgx"]
-[ext_resource type="PackedScene" uid="uid://wx3awwdt8xdy" path="res://#Template/[Resources]/GAMEUI.tscn" id="9_cr5py"]
-[ext_resource type="Texture2D" uid="uid://bokq00qv7ojs5" path="res://#Template/[Resources]/PerfactCrownNoLight.png" id="10_8ar0p"]
+[ext_resource type="PackedScene" uid="uid://wx3awwdt8xdy" path="res://#Template/[Resources]/LevelUI.tscn" id="9_cr5py"]
 [ext_resource type="Script" uid="uid://cu3xuawfji3m2" path="res://#Template/[Scripts]/Trigger/EventTrigger.gd" id="10_yearn"]
 [ext_resource type="PackedScene" uid="uid://cmson0cneufxo" path="res://#Template/Ground.tscn" id="11_jhod5"]
 [ext_resource type="PackedScene" uid="uid://cceydenrkikf3" path="res://#Template/[Resources]/GuidanceBox.tscn" id="13_mcu0o"]
 [ext_resource type="PackedScene" uid="uid://dqvgfuneewf1j" path="res://#Template/CrownCheckPoint.tscn" id="13_yearn"]
+[ext_resource type="Script" path="res://[Scenes]/DefaultScene/GuidanceDefaultOn.gd" id="41_guidance"]
 
 [sub_resource type="Environment" id="Environment_ys6ci"]
 fog_enabled = true
@@ -36,7 +36,7 @@ _data = {
 
 [node name="Player" parent="BasicOBJ_Group" unique_id=2020142567 instance=ExtResource("1_5eet3")]
 animation = NodePath("../AnimationPlayer")
-level_data = ExtResource("2_dmxrr")
+levelData = ExtResource("2_dmxrr")
 
 [node name="CameraRoot" parent="BasicOBJ_Group" unique_id=1925825702 instance=ExtResource("3_dj80y")]
 
@@ -54,11 +54,10 @@ transform = Transform3D(-0.86602354, -0.43301606, 0.25000072, 0, 0.49999818, 0.8
 shadow_enabled = true
 
 [node name="gameui" parent="BasicOBJ_Group" unique_id=75582180 instance=ExtResource("9_cr5py")]
-crown_no_light = ExtResource("10_8ar0p")
 
-[node name="guide" type="Node3D" parent="BasicOBJ_Group" unique_id=909657525 node_paths=PackedStringArray("box_holder")]
+[node name="guide" type="Node3D" parent="BasicOBJ_Group" unique_id=909657525 node_paths=PackedStringArray("boxHolder")]
 script = ExtResource("3_ymsgx")
-box_holder = NodePath("../../GuidanceBoxHolder")
+boxHolder = NodePath("../../GuidanceBoxHolder")
 
 [node name="auto" type="Node3D" parent="BasicOBJ_Group" unique_id=1051986727]
 script = ExtResource("7_mcu0o")
@@ -76,29 +75,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2214155, 0, 3.9591422)
 [node name="Node3D" type="Node3D" parent="Scene_Group/Ground" unique_id=795488879]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1084816, 0)
 script = ExtResource("7_nb4qh")
-start_value = Vector3(4.2214155, 0, 3.9591422)
-end_offset = Vector3(4.2214155, 3.1084816, 3.9591422)
+startValue = Vector3(4.2214155, 0, 3.9591422)
+endOffset = Vector3(4.2214155, 3.1084816, 3.9591422)
 
 [node name="Node3D2" type="Node3D" parent="Scene_Group/Ground" unique_id=431550219]
 script = ExtResource("8_ymsgx")
-start_value = Vector3(1, 1, 1)
-end_offset = Vector3(1, 5, 3)
+startValue = Vector3(1, 1, 1)
+endOffset = Vector3(1, 5, 3)
 
 [node name="Trigger" parent="Scene_Group" unique_id=608483111 instance=ExtResource("6_0os2y")]
 transform = Transform3D(3.1409428, 0, 1.767767, 0, 2.5, 0, -3.1409428, 0, 1.767767, 2.2444015, -0.5, 2.7034848)
 
-[node name="Node3D" type="Node3D" parent="Scene_Group/Trigger" unique_id=228533025 node_paths=PackedStringArray("target_nodes")]
+[node name="Node3D" type="Node3D" parent="Scene_Group/Trigger" unique_id=228533025 node_paths=PackedStringArray("targetNode")]
 script = ExtResource("10_yearn")
-target_nodes = [NodePath("../../Ground/Node3D")]
-target_methods = Array[String](["Trigger"])
+targetNode = NodePath("../../Ground/Node3D")
 
 [node name="Trigger2" parent="Scene_Group" unique_id=883697632 instance=ExtResource("6_0os2y")]
 transform = Transform3D(3.1409428, 0, 1.767767, 0, 2.5, 0, -3.1409428, 0, 1.767767, 4.17069, -0.5, 4.629773)
 
-[node name="Node3D" type="Node3D" parent="Scene_Group/Trigger2" unique_id=1749778193 node_paths=PackedStringArray("target_nodes")]
+[node name="Node3D" type="Node3D" parent="Scene_Group/Trigger2" unique_id=1749778193 node_paths=PackedStringArray("targetNode")]
 script = ExtResource("10_yearn")
-target_nodes = [NodePath("../../Ground/Node3D2")]
-target_methods = Array[String](["Trigger"])
+targetNode = NodePath("../../Ground/Node3D2")
 
 [node name="Crown" parent="Scene_Group" unique_id=1805653336 instance=ExtResource("13_yearn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5075054, 0, 8.703337)
@@ -147,4 +144,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.00002, -0.45, 29.800041)
 [node name="GuidanceBox 12" parent="GuidanceBoxHolder" unique_id=48732490 instance=ExtResource("13_mcu0o")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.00002, -0.45, 32.800053)
 
+[node name="GuidanceDefaultOn" type="Node" parent="."]
+script = ExtResource("41_guidance")
+
 [editable path="BasicOBJ_Group/CameraRoot"]
+
+[connection signal="triggered" from="Scene_Group/Trigger/Node3D" to="Scene_Group/Ground/Node3D" method="Trigger"]
+[connection signal="triggered" from="Scene_Group/Trigger2/Node3D" to="Scene_Group/Ground/Node3D2" method="Trigger"]

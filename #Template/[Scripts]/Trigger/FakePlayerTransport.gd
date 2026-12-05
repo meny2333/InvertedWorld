@@ -1,49 +1,8 @@
-<<<<<<< HEAD
 @tool
 class_name FakePlayerTransport
-extends Area3D
+extends Node3D
 
-## 假线传送触发器 — 当玩家进入时传送 FakePlayer（与 Unity FakePlayerTransport.cs 一致）
-
-enum TransportMode {
-	Transform,
-	Vector3
-}
-
-@export var fakePlayer: FakePlayer
-@export var tpToPlayer: bool = false
-@export var offset: Vector3 = Vector3.ZERO
-@export var transportMode: TransportMode = TransportMode.Transform
-@export var targetNode: Node3D
-@export var targetPosition: Vector3 = Vector3.ZERO
-
-var _connected: bool = false
-
-func _ready() -> void:
-	if not _connected:
-		if not body_entered.is_connected(_on_body_entered):
-			body_entered.connect(_on_body_entered)
-		_connected = true
-
-func _on_body_entered(body: Node3D) -> void:
-	if not fakePlayer or not body is CharacterBody3D:
-		return
-
-	if tpToPlayer:
-		fakePlayer.global_position = body.global_position + offset
-	else:
-		match transportMode:
-			TransportMode.Transform:
-				if targetNode:
-					fakePlayer.global_position = targetNode.global_position
-			TransportMode.Vector3:
-				fakePlayer.global_position = targetPosition
-=======
-@tool
-class_name FakePlayerTransport
-extends Area3D
-
-## 假线传送触发器 — 当玩家进入时传送 FakePlayer（与 Unity FakePlayerTransport.cs 一致）
+## 假线传送组件 — 由父级 BaseTrigger 在玩家进入时调用。
 
 enum TransportType {
 	Transform,
@@ -55,29 +14,22 @@ enum TransportType {
 @export var offset: Vector3 = Vector3.ZERO
 @export var transportType: TransportType = TransportType.Transform
 @export var target: Node3D
-@export var position: Vector3 = Vector3.ZERO
 
-var _connected: bool = false
+@export var transport_position: Vector3 = Vector3.ZERO
 
-func _ready() -> void:
-	if Engine.is_editor_hint():
-		return
-	
-	if not _connected:
-		body_entered.connect(_on_body_entered)
-		_connected = true
-
-func _on_body_entered(body: Node3D) -> void:
-	if not fakePlayer or not body is CharacterBody3D:
-		return
-
+func trigger(body: Node3D) -> bool:
+	if not fakePlayer or not body is PhysicsBody3D:
+		return false
 	if tpToPlayer:
-		fakePlayer.global_position = body.global_position + offset
+		_set_fake_player_position(body.global_position + offset)
 	else:
 		match transportType:
 			TransportType.Transform:
 				if target:
-					fakePlayer.global_position = target.global_position
+					_set_fake_player_position(target.global_position)
 			TransportType.Vector3:
-				fakePlayer.global_position = position
->>>>>>> upstream/main
+				_set_fake_player_position(transport_position)
+	return true
+
+func _set_fake_player_position(value: Vector3) -> void:
+	fakePlayer.set_world_position(value)

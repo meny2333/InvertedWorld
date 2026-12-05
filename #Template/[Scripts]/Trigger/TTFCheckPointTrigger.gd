@@ -6,24 +6,25 @@ class_name TTFCheckPointTrigger
 
 @export var checkpoint: Checkpoint
 
-func trigger(body: Node3D) -> void:
+func trigger(body: Node3D) -> bool:
 	if not body is Player:
-		return
+		return false
 	var target: Checkpoint = checkpoint
 	if not target:
 		target = _find_checkpoint_parent()
 	if not target:
 		push_error("TTFCheckPointTrigger.gd: TTFCheckPoint target not found")
-		return
-	if not target.has_method("enter_trigger"):
-		push_error("TTFCheckPointTrigger.gd: target does not implement enter_trigger")
-		return
-	target.call("enter_trigger", body)
+		return false
+	if not target.has_method("EnterTrigger"):
+		push_error("TTFCheckPointTrigger.gd: target does not implement EnterTrigger")
+		return false
+	target.call("EnterTrigger", body)
+	return true
 
 func _find_checkpoint_parent() -> Checkpoint:
 	var current: Node = get_parent()
 	while current:
-		if current is Checkpoint and current.has_method("enter_trigger"):
+		if current is Checkpoint and current.has_method("EnterTrigger"):
 			return current as Checkpoint
 		current = current.get_parent()
 	return null

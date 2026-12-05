@@ -1,0 +1,455 @@
+[gd_scene format=3 uid="uid://bqherwtx8m1op"]
+
+[ext_resource type="PackedScene" uid="uid://brdmblcywuklx" path="res://#Template/Player.tscn" id="1_3w2qj"]
+[ext_resource type="Resource" uid="uid://dp4v3rvs0vl3w" path="res://#Template/[Scenes]/Sample/Sample.tres" id="2_uo2eh"]
+[ext_resource type="PackedScene" uid="uid://be4vgpeo0nv84" path="res://#Template/CameraRoot.tscn" id="3_sm0oj"]
+[ext_resource type="PackedScene" uid="uid://wx3awwdt8xdy" path="res://#Template/[Resources]/LevelUI.tscn" id="4_u1rsu"]
+[ext_resource type="Script" uid="uid://cq7y41sswinln" path="res://#Template/[Scripts]/Guidance/GuidanceController.gd" id="6_etfjh"]
+[ext_resource type="Script" uid="uid://cgl1gfqlue3jc" path="res://#Template/[Scripts]/Auto/AutoPlayController.gd" id="7_fmbnj"]
+[ext_resource type="PackedScene" uid="uid://cmson0cneufxo" path="res://#Template/Ground.tscn" id="8_lthrg"]
+[ext_resource type="Script" uid="uid://bhmnocupnsd06" path="res://#Template/[Scripts]/Animator/LocalPosAnimator.gd" id="9_0v7qw"]
+[ext_resource type="Script" uid="uid://ck24n5fpaj8k6" path="res://#Template/[Scripts]/Trigger/SetMaterialColor.gd" id="11_k6bba"]
+[ext_resource type="PackedScene" uid="uid://b5hb8j8w782ki" path="res://#Template/Trigger.tscn" id="11_mq52h"]
+[ext_resource type="Script" uid="uid://yedc65al2cqo" path="res://#Template/[Scripts]/Trigger/FakePlayerTrigger.gd" id="12_1fvat"]
+[ext_resource type="Script" uid="uid://cpejwvo4pns1" path="res://#Template/[Scripts]/Settings/SingleColor.gd" id="12_e7kbm"]
+[ext_resource type="Material" uid="uid://jitnvfywue03" path="res://#Template/[Materials]/MainPlayer.tres" id="13_guxfo"]
+[ext_resource type="PackedScene" uid="uid://dqvgfuneewf1j" path="res://#Template/CrownCheckPoint.tscn" id="13_hkwba"]
+[ext_resource type="Script" uid="uid://b51jai1eoi3p6" path="res://#Template/[Scripts]/Settings/CameraSettings.gd" id="14_2sj2s"]
+[ext_resource type="Script" uid="uid://c0whny0gf5gyj" path="res://#Template/[Scripts]/Trigger/KillPlayer.gd" id="14_wh4l1"]
+[ext_resource type="PackedScene" uid="uid://cceydenrkikf3" path="res://#Template/[Resources]/GuidanceBox.tscn" id="14_y8kmt"]
+[ext_resource type="PackedScene" uid="uid://car71stqmy3mh" path="res://#Template/Obstacle.tscn" id="15_6gt33"]
+[ext_resource type="PackedScene" uid="uid://dbmrq55p4ik62" path="res://#Template/FakePlayer.tscn" id="15_fmoim"]
+[ext_resource type="Script" uid="uid://dwfmi5egh11fa" path="res://#Template/[Scripts]/Settings/OldCameraSettings.gd" id="15_qvrir"]
+[ext_resource type="Script" uid="uid://bfhukfse7kskq" path="res://#Template/[Scripts]/Settings/FogSettings.gd" id="16_n0hkk"]
+[ext_resource type="Script" uid="uid://dqs5yftnojwpe" path="res://#Template/[Scripts]/Level/DisableInPlayMode.gd" id="17_j2eg4"]
+[ext_resource type="Script" uid="uid://f5lnff32rrn5" path="res://#Template/[Scripts]/Settings/LightSettings.gd" id="17_w5hru"]
+[ext_resource type="Script" uid="uid://6ex7d7l6f7kl" path="res://#Template/[Scripts]/Settings/AmbientSettings.gd" id="18_44jhc"]
+[ext_resource type="PackedScene" uid="uid://cgj86xrh55cfr" path="res://#Template/Pyramid.tscn" id="18_emri0"]
+[ext_resource type="PackedScene" uid="uid://c757j6a6ewnbb" path="res://#Template/Crystal.tscn" id="19_6gt33"]
+[ext_resource type="Script" uid="uid://cu08nct5ud6vc" path="res://#Template/[Scripts]/Trigger/Jump.gd" id="21_tdro7"]
+[ext_resource type="Script" uid="uid://bdbb1ogxk0fcr" path="res://#Template/[Scripts]/Trigger/JumpPredictor.gd" id="22_77abe"]
+[ext_resource type="Script" uid="uid://cu3xuawfji3m2" path="res://#Template/[Scripts]/Trigger/EventTrigger.gd" id="23_77abe"]
+[ext_resource type="Script" uid="uid://dypjr6kswkpyo" path="res://#Template/[Scripts]/Animator/LocalRotAnimator.gd" id="23_s0ncg"]
+[ext_resource type="PackedScene" uid="uid://cl2ga7ac0dg54" path="res://#Template/Gem.tscn" id="28_s0ncg"]
+[ext_resource type="PackedScene" uid="uid://bnhhmjcg10054" path="res://#Template/Percentage.tscn" id="30_rptew"]
+[ext_resource type="Script" uid="uid://ddae7d88bey41" path="res://#Template/[Scripts]/Trigger/SetActive.gd" id="30_skrbu"]
+[ext_resource type="Script" uid="uid://c03h45ospp1yp" path="res://#Template/[Scripts]/Settings/SingleActive.gd" id="31_d7stf"]
+
+[sub_resource type="Environment" id="Environment_ys6ci"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.7058824, 0.7058824, 0.7058824, 1)
+glow_enabled = true
+glow_intensity = 0.8
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.3137255, 0.3137255, 0.3137255, 1)
+fog_density = 1.0
+fog_depth_begin = 0.0
+fog_depth_end = 50.0
+
+[sub_resource type="Animation" id="Animation_wkp8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scene_Group/Scene_001/Pyramid:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Scene_Group/Scene_001/Crystal:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(4.198456, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Scene_Group/Scene_001/Crystal:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.50000095, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Scene_Group/Scene_001/Crystal:position:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(12.258225, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="3"]
+length = 130.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Scene_Group/Scene_001/Pyramid:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(2.5666666, 3.1, 3.5666666, 4.0666666, 4.5333333, 4.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [false, true, false, true, false, true]
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Scene_Group/Scene_001/Crystal:position:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(4.198456, -0.25, 0, 0.25, 0, 10.023533, -0.0866667, 33.488186, 0, 0, 24.142626, -0.91666675, -4.455126, 0, 0),
+"times": PackedFloat32Array(0, 1.72, 3.95)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Scene_Group/Scene_001/Crystal:position:y")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(0.50000095, -0.25, 0, 0.25, 0, 0.50000095, -0.6533333, 9.642577, 0, 0, 0.50000095, -0.7166667, 2.3242178, 0, 0),
+"times": PackedFloat32Array(0, 1.72, 3.95)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Scene_Group/Scene_001/Crystal:position:z")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2, 2),
+"points": PackedFloat32Array(12.258225, -0.25, 0, 0.25, 0, 28.607418, -0.35333335, -46.39648, 0, 0, 28.607418, -0.8166666, -28.419918, 0, 0),
+"times": PackedFloat32Array(0, 1.72, 3.95)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cm0pq"]
+_data = {
+&"RESET": SubResource("Animation_wkp8b"),
+&"level": SubResource("3")
+}
+
+[sub_resource type="Resource" id="Resource_ylt5h"]
+script = ExtResource("12_e7kbm")
+material = ExtResource("13_guxfo")
+color = Color(1, 0, 0.42352942, 1)
+metadata/_custom_type_script = "uid://cpejwvo4pns1"
+
+[sub_resource type="Resource" id="Resource_k6bba"]
+resource_local_to_scene = true
+script = ExtResource("14_2sj2s")
+rotation = Vector3(0.942478, 0.785398, 0)
+fov = 75.0
+
+[sub_resource type="Resource" id="Resource_guxfo"]
+resource_local_to_scene = true
+script = ExtResource("15_qvrir")
+
+[sub_resource type="Resource" id="Resource_pufe6"]
+resource_local_to_scene = true
+script = ExtResource("16_n0hkk")
+fogColor = Color(0.518, 0.553, 0.608, 1)
+start = 10.0
+end = 100.0
+
+[sub_resource type="Resource" id="Resource_5uv2e"]
+resource_local_to_scene = true
+script = ExtResource("17_w5hru")
+rotation = Vector3(-1.0472, 2.61799, 0)
+shadowStrength = 1.0
+
+[sub_resource type="Resource" id="Resource_2fkeo"]
+resource_local_to_scene = true
+script = ExtResource("18_44jhc")
+lightingType = 0
+
+[sub_resource type="Resource" id="Resource_e7kbm"]
+script = ExtResource("31_d7stf")
+target = NodePath("../../Obstacle3")
+active = false
+metadata/_custom_type_script = "uid://c03h45ospp1yp"
+
+[node name="LevelHolder" type="Node3D" unique_id=542804875]
+
+[node name="BasicOBJ_Group" type="Node3D" parent="." unique_id=1533079692]
+
+[node name="Player" parent="BasicOBJ_Group" unique_id=2020142567 node_paths=PackedStringArray("sceneCamera", "sceneLight") instance=ExtResource("1_3w2qj")]
+levelData = ExtResource("2_uo2eh")
+sceneCamera = NodePath("../CameraRoot/Rotator/Scale/Camera3D")
+sceneLight = NodePath("../DirectionalLight3D")
+firstDirection = Vector3(0, 0, 0)
+secondDirection = Vector3(0, 90, 0)
+animation = NodePath("../AnimationPlayer")
+
+[node name="MeshInstance3D" parent="BasicOBJ_Group/Player" index="7" unique_id=1827097049]
+surface_material_override/0 = ExtResource("13_guxfo")
+
+[node name="CameraRoot" parent="BasicOBJ_Group" unique_id=1925825702 instance=ExtResource("3_sm0oj")]
+target = NodePath("../Player")
+
+[node name="Camera3D" parent="BasicOBJ_Group/CameraRoot/Rotator/Scale" parent_id_path=PackedInt32Array(1925825702, 1568144045) index="0" unique_id=1985620912]
+environment = SubResource("Environment_ys6ci")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="BasicOBJ_Group" unique_id=560431425]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_cm0pq")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BasicOBJ_Group/AnimationPlayer" unique_id=1995291670]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="BasicOBJ_Group" unique_id=1791213843]
+transform = Transform3D(-0.86602354, -0.43301606, 0.25000072, 0, 0.49999818, 0.86602646, -0.5000033, 0.7499993, -0.4330102, 0, -0.33333334, 0)
+shadow_enabled = true
+
+[node name="LevelUI" parent="BasicOBJ_Group" unique_id=75582180 instance=ExtResource("4_u1rsu")]
+
+[node name="guide" type="Node3D" parent="BasicOBJ_Group" unique_id=909657525 node_paths=PackedStringArray("boxHolder")]
+script = ExtResource("6_etfjh")
+boxHolder = NodePath("../../Scene_Group/GuidanceBoxHolder")
+
+[node name="auto" type="Node3D" parent="BasicOBJ_Group" unique_id=1051986727]
+script = ExtResource("7_fmbnj")
+
+[node name="Scene_Group" type="Node3D" parent="." unique_id=1042175662]
+
+[node name="GuidanceBoxHolder" type="Node3D" parent="Scene_Group" unique_id=684718765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.81450033, 0)
+
+[node name="OriginalGuidanceBox" parent="Scene_Group/GuidanceBoxHolder" unique_id=1723303954 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+
+[node name="GuidanceBox 0" parent="Scene_Group/GuidanceBoxHolder" unique_id=1349077124 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.45, 12.399993)
+
+[node name="GuidanceBox 1" parent="Scene_Group/GuidanceBoxHolder" unique_id=235857091 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6000006, -0.45, 12.399993)
+
+[node name="GuidanceBox 2" parent="Scene_Group/GuidanceBoxHolder" unique_id=1848074599 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6000006, -0.45, 15.19999)
+
+[node name="GuidanceBox 3" parent="Scene_Group/GuidanceBoxHolder" unique_id=356289145 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.199995, -0.45, 15.19999)
+
+[node name="GuidanceBox 4" parent="Scene_Group/GuidanceBoxHolder" unique_id=1038562848 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 10.199995, -0.45, 20.800007)
+
+[node name="GuidanceBox 5" parent="Scene_Group/GuidanceBoxHolder" unique_id=1256632329 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.799993, -0.45, 20.800007)
+
+[node name="GuidanceBox 6" parent="Scene_Group/GuidanceBoxHolder" unique_id=1680526565 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 12.799993, -0.45, 24.00002)
+
+[node name="GuidanceBox 7" parent="Scene_Group/GuidanceBoxHolder" unique_id=721276699 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.199997, -0.45, 24.00002)
+
+[node name="GuidanceBox 8" parent="Scene_Group/GuidanceBoxHolder" unique_id=1755796361 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.199997, -0.45, 27.00003)
+
+[node name="GuidanceBox 9" parent="Scene_Group/GuidanceBoxHolder" unique_id=1682619517 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.000008, -0.45, 27.00003)
+
+[node name="GuidanceBox 10" parent="Scene_Group/GuidanceBoxHolder" unique_id=1033551327 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 21.000008, -0.45, 29.800041)
+
+[node name="GuidanceBox 11" parent="Scene_Group/GuidanceBoxHolder" unique_id=244347898 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.00002, -0.45, 29.800041)
+
+[node name="GuidanceBox 12" parent="Scene_Group/GuidanceBoxHolder" unique_id=48732490 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 24.00002, -0.45, 32.800053)
+
+[node name="GuidanceBox 13" parent="Scene_Group/GuidanceBoxHolder" unique_id=832168776 instance=ExtResource("14_y8kmt")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 33.807224, -0.45, 32.800053)
+
+[node name="Scene_001" type="Node3D" parent="Scene_Group" unique_id=514366687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.034236908, -0.761029, 4.2663374)
+
+[node name="Ground" parent="Scene_Group/Scene_001" unique_id=755968428 instance=ExtResource("8_lthrg")]
+transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 300, 0, -1, 0)
+
+[node name="Trigger" parent="Scene_Group/Scene_001" unique_id=608483111 instance=ExtResource("11_mq52h")]
+transform = Transform3D(3.1409428, 0, 1.767767, 0, 2.5, 0, -3.1409428, 0, 1.767767, -0.43624187, -0.5, 2.7034845)
+
+[node name="FakePlayerTrigger" type="Node" parent="Scene_Group/Scene_001/Trigger" unique_id=589288902 node_paths=PackedStringArray("targetPlayer")]
+script = ExtResource("12_1fvat")
+targetPlayer = NodePath("../../FakePlayer/FakePlayerComponent")
+type = 2
+
+[node name="SetMaterialColor" type="Node" parent="Scene_Group/Scene_001/Trigger" unique_id=1910915038]
+script = ExtResource("11_k6bba")
+colors = Array[ExtResource("12_e7kbm")]([SubResource("Resource_ylt5h")])
+
+[node name="Trigger5" parent="Scene_Group/Scene_001" unique_id=857283891 instance=ExtResource("11_mq52h")]
+transform = Transform3D(0, 0, 2.5, 0, 2.5, 0, -34.590446, 0, 0, 39.784286, -0.5, 7.923168)
+
+[node name="KillPlayer" type="Node" parent="Scene_Group/Scene_001/Trigger5" unique_id=1932440388]
+script = ExtResource("14_wh4l1")
+reason = 2
+
+[node name="Trigger6" parent="Scene_Group/Scene_001" unique_id=1064396633 instance=ExtResource("11_mq52h")]
+transform = Transform3D(-34.590443, 0, -1.0927846e-07, 0, 2.4999998, 0, 1.5119963e-06, 0, -2.4999998, 11.27798, -0.4999962, 31.597683)
+
+[node name="KillPlayer" type="Node" parent="Scene_Group/Scene_001/Trigger6" unique_id=1460223864]
+script = ExtResource("14_wh4l1")
+reason = 2
+
+[node name="Trigger2" parent="Scene_Group/Scene_001" unique_id=237830721 instance=ExtResource("11_mq52h")]
+transform = Transform3D(3.1409428, 0, 1.767767, 0, 2.5, 0, -3.1409428, 0, 1.767767, -2.2184198, -0.50000095, 15.765557)
+
+[node name="FakePlayerTrigger" type="Node" parent="Scene_Group/Scene_001/Trigger2" unique_id=1494374801 node_paths=PackedStringArray("targetPlayer")]
+script = ExtResource("12_1fvat")
+targetPlayer = NodePath("../../FakePlayer/FakePlayerComponent")
+
+[node name="FakePlayer" parent="Scene_Group/Scene_001" unique_id=226051297 instance=ExtResource("15_fmoim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5376909, 0, 10.573014)
+
+[node name="FakePlayerComponent" parent="Scene_Group/Scene_001/FakePlayer" index="0"]
+startPosition = Vector3(-2.503454, -0.761029, 14.839352)
+isWall = true
+
+[node name="GroundRayFrontLeft" parent="Scene_Group/Scene_001/FakePlayer" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.4, -0.15)
+
+[node name="GroundRayFrontRight" parent="Scene_Group/Scene_001/FakePlayer" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.4, -0.15)
+
+[node name="GroundRayBackLeft" parent="Scene_Group/Scene_001/FakePlayer" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, -0.4, 0.15)
+
+[node name="GroundRayBackRight" parent="Scene_Group/Scene_001/FakePlayer" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.4, 0.15)
+
+[node name="Crown" parent="Scene_Group/Scene_001" unique_id=1805653336 instance=ExtResource("13_hkwba")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.168884, -9.536743e-07, 16.516552)
+
+[node name="Area3D" parent="Scene_Group/Scene_001/Crown" index="0" unique_id=220972321]
+transform = Transform3D(0.70710677, 0, -5.656854, 0, 8, 0, 0.70710677, 0, 5.656854, 0, 0, 0)
+
+[node name="CrownCheckpoint" parent="Scene_Group/Scene_001/Crown/Area3D" index="0" unique_id=1220123700]
+GameTime = 2.4613333
+direction = 1
+cameraNew = SubResource("Resource_k6bba")
+cameraOld = SubResource("Resource_guxfo")
+fog = SubResource("Resource_pufe6")
+light = SubResource("Resource_5uv2e")
+ambient = SubResource("Resource_2fkeo")
+
+[node name="CrownOutline" parent="Scene_Group/Scene_001/Crown/CrownSprite" parent_id_path=PackedInt32Array(1805653336, 1095474833) index="0" unique_id=1273809823]
+render_priority = 0
+
+[node name="Obstacle" parent="Scene_Group/Scene_001" unique_id=359263919 instance=ExtResource("15_6gt33")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 11.784085, 41.28955, 0.5, 31.919292)
+
+[node name="Obstacle2" parent="Scene_Group/Scene_001" unique_id=298826961 instance=ExtResource("15_6gt33")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 7.1939473, 28.054424, 0.5, 33.676594)
+
+[node name="Pyramid" parent="Scene_Group/Scene_001" unique_id=1497290031 instance=ExtResource("18_emri0")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, 34.03661, -0.28812528, 95.13104)
+
+[node name="OpenTrigger" parent="Scene_Group/Scene_001/Pyramid" index="2" unique_id=608483111]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 7.882288, 0, 61.789726)
+
+[node name="Obstacle3" parent="Scene_Group/Scene_001" unique_id=460537276 instance=ExtResource("15_6gt33")]
+transform = Transform3D(9, 0, 0, 0, 9, 0, 0, 0, 9, 19.652412, 4.0459642, 9.804915)
+
+[node name="localpos" type="Node" parent="Scene_Group/Scene_001/Obstacle3" unique_id=412952206]
+script = ExtResource("9_0v7qw")
+transformType = 1
+startValue = Vector3(19.652412, 4.0459642, 9.804915)
+endOffset = Vector3(0, 10, 0)
+triggeredByTime = false
+
+[node name="LocalRotAnimator" type="Node" parent="Scene_Group/Scene_001/Obstacle3" unique_id=418376129]
+script = ExtResource("23_s0ncg")
+rotateMode = 1
+endOffset = Vector3(0, 7.0685835, 0)
+duration = 4.0
+
+[node name="DisableInPlayMode" type="Node" parent="Scene_Group/Scene_001/Obstacle3" unique_id=1168296430]
+script = ExtResource("17_j2eg4")
+disableInPlayMode = false
+
+[node name="Percentage" parent="Scene_Group/Scene_001/Obstacle3" unique_id=1373098762 instance=ExtResource("30_rptew")]
+transform = Transform3D(1.5789839e-15, 0.24819994, -4.8568207e-09, 1.1622917e-08, -1.0849167e-08, -0.11111111, -0.2659013, 0, -4.8568207e-09, 0.00061655045, 0.5027777, 0.011891007)
+percent = 50
+
+[node name="Obstacle4" parent="Scene_Group/Scene_001" unique_id=1353085919 instance=ExtResource("15_6gt33")]
+transform = Transform3D(8.999999, 0, 0, 0, 9, 0, 0, 0, 8.999999, 1.9902518, 4.0504656, 23.695015)
+
+[node name="DisableInPlayMode" type="Node" parent="Scene_Group/Scene_001/Obstacle4" unique_id=618902218]
+script = ExtResource("17_j2eg4")
+
+[node name="Crystal" parent="Scene_Group/Scene_001" unique_id=521365085 instance=ExtResource("19_6gt33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.198456, 0.50000095, 12.258225)
+
+[node name="Trigger3" parent="Scene_Group/Scene_001" unique_id=1323296306 instance=ExtResource("11_mq52h")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 3.5433593, -0.5, 13.088349)
+
+[node name="Jump" type="Node" parent="Scene_Group/Scene_001/Trigger3" unique_id=2084784200]
+script = ExtResource("21_tdro7")
+power = 626.1
+
+[node name="JumpPredictor" type="Node" parent="Scene_Group/Scene_001/Trigger3" unique_id=1495481976]
+script = ExtResource("22_77abe")
+direction = 0
+drawPreview = true
+
+[node name="Trigger8" parent="Scene_Group/Scene_001" unique_id=593467814 instance=ExtResource("11_mq52h")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 10.16557, 0.084308505, 10.899901)
+
+[node name="event" type="Node" parent="Scene_Group/Scene_001/Trigger8" unique_id=188439560 node_paths=PackedStringArray("targetNode")]
+script = ExtResource("23_77abe")
+targetNode = NodePath("../../Obstacle3/localpos")
+
+[node name="Trigger7" parent="Scene_Group/Scene_001" unique_id=1773023015 instance=ExtResource("11_mq52h")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 13.0527935, 0.084308505, 19.919746)
+
+[node name="SetActive" type="Node" parent="Scene_Group/Scene_001/Trigger7" unique_id=70739088]
+script = ExtResource("30_skrbu")
+actives = Array[ExtResource("31_d7stf")]([SubResource("Resource_e7kbm")])
+
+[node name="Gem" parent="Scene_Group/Scene_001" unique_id=149611988 instance=ExtResource("28_s0ncg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7634534, 0.15721011, 11.375734)
+
+[node name="Gem" parent="Scene_Group/Scene_001/Gem/Area3D" parent_id_path=PackedInt32Array(149611988, 1594876525) index="0" unique_id=1613085479]
+fake = true
+
+[node name="Obstacle" parent="Scene_Group/Scene_001/Gem" unique_id=369395415 instance=ExtResource("15_6gt33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+visible = false
+
+[node name="Ground3" parent="Scene_Group/Scene_001" unique_id=26900690 instance=ExtResource("8_lthrg")]
+transform = Transform3D(6.885938, -1.5569686, 0, 4.395741, 2.4389951, 0, 0, 0, 6.3337374, 9.9375305, 0.35569382, 3.9525747)
+
+[node name="Ground4" parent="Scene_Group/Scene_001" unique_id=541440101 instance=ExtResource("8_lthrg")]
+transform = Transform3D(6.885938, -1.5569686, 0, 4.395741, 2.4389951, 0, 0, 0, 6.3337374, 6.13631, -3.6681836, 16.724697)
+
+[connection signal="onPlayerJump" from="BasicOBJ_Group/Player/GameEvents" to="BasicOBJ_Group/Player" method="ClearPool"]
+[connection signal="triggered" from="Scene_Group/Scene_001/Trigger8/event" to="Scene_Group/Scene_001/Obstacle3/localpos" method="Trigger"]
+
+[editable path="BasicOBJ_Group/Player"]
+[editable path="BasicOBJ_Group/CameraRoot"]
+[editable path="Scene_Group/Scene_001/FakePlayer"]
+[editable path="Scene_Group/Scene_001/Crown"]
+[editable path="Scene_Group/Scene_001/Pyramid"]
+[editable path="Scene_Group/Scene_001/Gem"]

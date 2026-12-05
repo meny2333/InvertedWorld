@@ -115,10 +115,12 @@ func _abort_tp(reason: String):
 
 
 	if cylinder_mapper and cylinder_mapper.mainline:
-		if cylinder_mapper.mainline.has_method("die"):
+		if cylinder_mapper.mainline.has_method("PlayerDeath"):
+			cylinder_mapper.mainline.PlayerDeath()
+		elif cylinder_mapper.mainline.has_method("die"):
 			cylinder_mapper.mainline.die()
 		else:
-			push_error("mainline 没有 die() 方法")
+			push_error("mainline 没有 PlayerDeath() 方法")
 	else:
 		push_error("cylinder_mapper 或 mainline 未设置，无法执行 die()")
 

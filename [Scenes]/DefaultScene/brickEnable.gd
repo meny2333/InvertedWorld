@@ -7,5 +7,5 @@ extends Node3D
 
 ## 由父节点 BaseTrigger 调用的入口方法
 func trigger(body: Node3D) -> void:
-	if body is CharacterBody3D:
+	if body is Player:
 		brick.enable = !brick.enable
