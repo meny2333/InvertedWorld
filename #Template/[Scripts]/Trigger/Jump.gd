@@ -1,26 +1,30 @@
 @tool
-extends Node3D
-signal height_changed(new_height: float)
+extends Node
+signal power_changed(new_power: float)
 
-@export var height: float = 1.0:
+@export var power: float = 500.0:
 	set(value):
-		height = value
-		height_changed.emit(value)
+		power = value
+		power_changed.emit(value)
 		if Engine.is_editor_hint():
 			_update_predictor()
+
+@export var changeDirection: bool = false  # Unity Jump.changeDirection
 
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		_update_predictor()
 
 ## 由父节点 BaseTrigger 调用的入口方法
-func trigger(body: Node3D) -> void:
-	var character: CharacterBody3D = body as CharacterBody3D
-	if character:
-		var jump_speed: float = sqrt(2 * 9.8 * height)
-		character.velocity += Vector3(0, jump_speed, 0)
-		if Player.instance and Player.instance.has_signal("on_player_jump"):
-			Player.instance.on_player_jump.emit()
+func trigger(other: Node3D) -> bool:
+	var player: Player = other as Player
+	if not player:
+		return false
+	if changeDirection:
+		player.Turn()
+	player.apply_impulse(Vector3(0.0, power, 0.0))
+	player.emitGameEvent(7)
+	return true
 
 ## 通知子 JumpPredictor/FallPredictor 刷新预览
 func _update_predictor() -> void:

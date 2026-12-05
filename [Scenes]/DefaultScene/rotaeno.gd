@@ -5,6 +5,13 @@ signal tilted_left
 signal tilted_right
 
 @export_group("Rotation Settings")
+@export var tilt_enabled: bool = true:
+    set(value):
+        if tilt_enabled == value:
+            return
+        tilt_enabled = value
+        if not value and is_node_ready():
+            _reset_tilt()
 @export var tilt_angle_degrees: = 180.0
 @export var tilt_duration: = 0.1
 @export var return_duration: = 1.0
@@ -19,6 +26,7 @@ signal tilted_right
 
 
 var is_tilting: = false
+var tilt_tween: Tween
 var original_rotation_z: = 0.0
 var gyro_cooldown_timer: = 0.0
 var gyro_debug_timer: = 0.0
@@ -31,7 +39,7 @@ func _ready():
 
 func _input(event):
 
-    if is_tilting:
+    if not tilt_enabled or is_tilting:
         return
 
 
@@ -46,6 +54,10 @@ func _input(event):
 func _process(delta):
 
     if is_tilting:
+        if tilt_tween and tilt_tween.is_valid():
+            return
+        _reset_tilt()
+    if not tilt_enabled:
         return
 
 
@@ -105,19 +117,26 @@ func _execute_tilt(direction: int):
     var target_rotation = rotation.z + deg_to_rad(tilt_angle_degrees * direction)
 
 
-    var tween = create_tween()
-    tween.set_trans(Tween.TRANS_QUAD)
-    tween.set_ease(Tween.EASE_IN_OUT)
+    tilt_tween = create_tween()
+    tilt_tween.set_trans(Tween.TRANS_QUAD)
+    tilt_tween.set_ease(Tween.EASE_IN_OUT)
 
 
-    tween.tween_property(self, "rotation:z", target_rotation, tilt_duration)
+    tilt_tween.tween_property(self, "rotation:z", target_rotation, tilt_duration)
 
 
-    tween.tween_property(self, "rotation:z", original_rotation_z, return_duration)
+    tilt_tween.tween_property(self, "rotation:z", original_rotation_z, return_duration)
 
 
-    tween.finished.connect( func():
-        is_tilting = false
-        rotation.z = original_rotation_z
+    tilt_tween.finished.connect(func() -> void:
+        _reset_tilt()
         print("Tilt animation completed, reset to original")
     )
+
+
+func _reset_tilt() -> void:
+    if tilt_tween and tilt_tween.is_valid():
+        tilt_tween.kill()
+    tilt_tween = null
+    is_tilting = false
+    rotation.z = original_rotation_z

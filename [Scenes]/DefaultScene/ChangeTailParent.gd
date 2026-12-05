@@ -8,7 +8,7 @@ extends Node3D
 var _waiting := false
 
 func trigger(body: Node3D) -> void:
-	if not body is CharacterBody3D:
+	if not body is Player:
 		return
 	_waiting = true
 

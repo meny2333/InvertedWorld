@@ -6,6 +6,10 @@ Godot 4.7 Dancing Line game template (GDScript). No CLI build/test/lint — all 
 
 **README says 4.6 but `project.godot` config/features is 4.7.** Trust `project.godot`.
 
+## Editing Scope
+
+Treat `#Template/` as read-only, including changes made through the Godot editor.
+
 ## Project Structure
 
 ```

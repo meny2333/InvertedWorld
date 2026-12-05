@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" uid="uid://gc6tv4qihikv" path="res://Assets/TheInvertedWorld/Misc/Skybox/P3Skybox.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" uid="uid://curwvb7adkv2v" path="res://Assets/TheInvertedWorld/Misc/Skybox/P3PreInvert.png" id="2_panorama"]
+[ext_resource type="Texture2D" uid="uid://dj30g2h3r2gsi" path="res://Assets/TheInvertedWorld/Misc/Skybox/points_trails_rg.png" id="3_stars"]
+
+[resource]
+resource_name = "TestSky"
+shader = ExtResource("1_shader")
+shader_parameter/panorama = ExtResource("2_panorama")
+shader_parameter/star_mask = ExtResource("3_stars")
